@@ -14,7 +14,7 @@ compatibility:
 metadata:
   model_recommendation:
     tier: haiku
-    reason: "fully deterministic: lib/clip.py classifies, converts and writes; the model only relays its lines"
+    reason: "the helper converts; the agent checks the content and summarizes it"
     claude: prefer
     non_claude: advisory-only
 ---
@@ -51,26 +51,23 @@ python3 "${SKILL_DIR}/lib/clip.py" "$INPUT"
 When the user asks to skip the login-wall probe, prefix the call with
 `OBSIDIAN_CLIP_NO_PROBE=1`.
 
-It checks `markitdown` is on PATH first (missing → `[FAIL]` + `Next:` install
-hint, nothing written; never install it), then the vault (missing → `[FAIL]`,
-never created), then `agent-reach` on PATH (missing → a light-bulb `[TIP]`
-line + `Next:` install pointer, not a failure). With agent-reach and `yt-dlp`,
-a YouTube input goes through the yt-dlp CLI (full description, transcript,
-channel, upload date); any yt-dlp failure is a `[WARN]` and a markitdown
-fallback. It classifies the input — YouTube,
-Discourse topic (`/raw` markdown), other URL, local file — refuses a source
-already clipped under `99-Inbox/` (normalized: tracking params dropped, every
-YouTube URL shape → its video ID), converts, and writes
-`99-Inbox/<today> <title>.md` with the Web Clipper frontmatter
-(`tags: [clippings, youtube|article|document]`) and an empty `## 메모`
-skeleton. Paths, title rules, messages: `references/help.md`.
+The script checks dependencies and the fixed vault, classifies the input,
+rejects duplicates and name collisions, converts, and writes one Web Clipper
+note under `99-Inbox/`. With agent-reach and yt-dlp, YouTube uses yt-dlp;
+a failure warns and falls back to markitdown. Empty or failed conversions write
+nothing. Paths, formats, dependency hints, and messages: `references/help.md`.
+Error lines expose only the exception class (or tool exit code) and host.
 
-It writes nothing on an empty conversion, any markitdown / network failure, a
-duplicate source, or a name collision. Error lines name only the exception
-class (or `curl exit <code>` / `yt-dlp exit <code>`) and host, never the
-downstream tool's text.
+## Step 3: Verify and summarize
 
-## Step 3: Report
+Read the newly created note before reporting success. If it contains only a login,
+JavaScript, access-denied, or other placeholder instead of the requested content,
+remove only the note just created and report a failure. Do not invent a summary.
+Otherwise fill `### 핵심 요약` with a concise, faithful summary grounded in the
+converted body. Leave `### 왜 저장했나` and `### 액션 아이템` empty unless the
+user supplies that intent. Never change the converted source body.
+
+## Step 4: Report
 
 Show **every output line verbatim** (`[OK]` / `[WARN]` / `[TIP]` / `[FAIL]` /
 `Next:`). Never hide a `[WARN]` or the agent-reach `[TIP]` line — a truncated
@@ -82,8 +79,8 @@ last line is `/ingest <path>`; keep it last.
 
 - **Never commit, stage or sync the vault.** The file write is the whole job;
   obsidian-git picks the note up (`vault backup:`).
-- Never overwrite an existing note, never copy the original file or download
-  images, never fill the `## 메모` sections, never run `/ingest`.
+- Never overwrite a pre-existing note, never copy the original file or download
+  images, and never run `/ingest`.
 - Never install `markitdown`, `agent-reach` or `yt-dlp`, never run
   `agent-reach doctor` for the user, never pass yt-dlp cookies.
 - Never disable certificate verification; a TLS failure gets the
