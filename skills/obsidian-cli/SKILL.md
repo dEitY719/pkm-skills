@@ -5,6 +5,7 @@ description: >-
   notes; reload and debug plugins. Use for /pkm:obsidian-cli, "옵시디언 CLI로
   노트 검색해줘", "reload my obsidian plugin". Do NOT use to hand-edit
   .md/.base/.canvas files.
+disable-model-invocation: true
 allowed-tools: Bash, Read
 license: MIT
 compatibility:

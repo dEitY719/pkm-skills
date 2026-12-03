@@ -5,6 +5,7 @@ description: >-
   실행: /pkm:obsidian-clip-session, "이번 세션 볼트에 클립", "세션 옵시디언에
   남겨", "clip this session to my vault". 자동 트리거 금지. Do NOT use for
   일자별 daily log (notes:task-history) or 노트 문법 편집 (pkm:obsidian-markdown).
+disable-model-invocation: true
 allowed-tools: Bash, Read, Write, Grep
 license: MIT
 metadata:
