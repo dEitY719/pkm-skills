@@ -51,6 +51,7 @@ cat >"$TMP/bin/markitdown" <<SH
 echo "\$*" >>"$TMP/calls"
 in=\$1; out=\$3
 case "\$in" in
+*notion-shell*) printf '%s\n' '![Notion](/images/notion-logo-block-main.svg)' '' 'JavaScript must be enabled in order to use Notion.' 'Please enable JavaScript to continue.' >"\$out" ;;
 *empty*) : >"\$out" ;;
 *boom*) echo "SSLError: certificate verify failed" >&2; echo more >&2; exit 1 ;;
 *nodeps*) printf '%s\n' 'Traceback (most recent call last):' '  File "/x/markitdown/__main__.py", line 1, in main' 'markitdown._exceptions.FileConversionException: File conversion failed after 1 attempts:' ' - PdfConverter threw MissingDependencyException with message: install [pdf]' >&2; exit 1 ;;
@@ -241,6 +242,8 @@ check "non-numeric OBSIDIAN_CLIP_TIMEOUT -> no traceback" eval 'has "## Argument
 
 # 7. failures write nothing
 n="$(notes)"
+run "https://example.com/notion-shell"
+check "Notion JavaScript shell -> [FAIL], nothing written" eval '[ $rc = 1 ] && has "[FAIL] Notion 본문을 읽지 못했다" && [ "$(notes)" = "$n" ]'
 : >"$TMP/docs/scan-empty.pdf"
 run "$TMP/docs/scan-empty.pdf"
 check "empty conversion -> [WARN], nothing written" eval 'has "[WARN]" && [ "$(notes)" = "$n" ]'
