@@ -5,6 +5,7 @@ description: >-
   /pkm:obsidian-bases, "옵시디언 베이스로 할 일 테이블 만들어줘", "add a
   formula to this .base". Do NOT use for .md note syntax — use
   pkm:obsidian-markdown.
+disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Bash
 license: MIT
 metadata:

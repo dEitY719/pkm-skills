@@ -5,6 +5,7 @@ description: >-
   /pkm:obsidian-resolve-conflict, "볼트 충돌 해결",
   "vault 머지 충돌 풀어줘", "resolve my obsidian vault conflict". Do NOT use
   for PR 브랜치 — use gh-resolve:conflict instead.
+disable-model-invocation: true
 allowed-tools: Bash, Read, Edit, Write, Grep
 license: MIT
 metadata:

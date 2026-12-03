@@ -5,6 +5,7 @@ description: >-
   /pkm:obsidian-markdown, "옵시디언 노트에 콜아웃 넣어줘", "fix this
   wikilink". Not for plain .md outside a vault. Do NOT use to clip a session —
   use pkm:obsidian-clip-session.
+disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Bash
 license: MIT
 metadata:

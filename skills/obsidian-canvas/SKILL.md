@@ -4,6 +4,7 @@ description: >-
   Create and edit Obsidian JSON Canvas (.canvas) nodes, edges, and groups. Use
   for /pkm:obsidian-canvas, "캔버스로 마인드맵 그려줘", "add a node to this
   .canvas". Do NOT use for .base views — use pkm:obsidian-bases.
+disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Bash
 license: MIT
 metadata:

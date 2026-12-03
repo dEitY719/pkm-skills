@@ -6,6 +6,7 @@ description: >-
   설치 시 YouTube 는 yt-dlp 로(설명·자막·채널). Use for /pkm:obsidian-clip <input>,
   "이 URL/영상/문서 볼트 인박스에 클립", "clip this to my vault". Do NOT use for AI
   세션 클립 (pkm:obsidian-clip-session) or 북마크 (pkm:karakeep-add).
+disable-model-invocation: true
 allowed-tools: Bash, Read
 license: MIT
 compatibility:
