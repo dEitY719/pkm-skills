@@ -632,6 +632,10 @@ def clip(src, vault=VAULT):
     if not body.strip():
         print(f"[WARN] {src}: 변환 결과가 비었다 (스캔 PDF? 자막·설명 없는 영상?) -- 파일을 만들지 않았다")
         return 1
+    if kind != "document" and re.search(r"javascript\s+must\s+be\s+enabled\s+in\s+order\s+to\s+use\s+notion", body, re.I):
+        print("[FAIL] Notion 본문을 읽지 못했다 (JavaScript 안내 페이지만 반환됨) -- 파일을 만들지 않았다")
+        print("Next: 브라우저에서 페이지를 열어 본문을 확인하고 내보낸 파일을 클립")
+        return 1
     if kind == "youtube" and not found and description_truncated(body):
         print("[WARN] YouTube Description 이 '...' 로 잘렸다 -- 원문 확인 권장")
 
